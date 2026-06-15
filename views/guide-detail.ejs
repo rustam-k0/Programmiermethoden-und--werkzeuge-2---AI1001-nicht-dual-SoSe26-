@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<%- include('partials/head', { title: guide.title }) %>
+<style>
+    .article-hero {
+        height: 400px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        margin-bottom: 4rem;
+        border-radius: 0 0 50px 50px;
+    }
+    .article-hero img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+    .article-hero::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        z-index: -1;
+    }
+    .article-title {
+        font-size: 3.5rem;
+        max-width: 800px;
+        margin: 0 auto;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        padding: 0 1rem;
+    }
+    .article-container {
+        max-width: 800px;
+        margin: 0 auto 6rem;
+        padding: 0 1.5rem;
+    }
+    .article-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--tag-bg);
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+    .article-content {
+        font-size: 1.2rem;
+        line-height: 2;
+        color: var(--text-main);
+    }
+    .article-content p {
+        margin-bottom: 2rem;
+    }
+    .article-footer {
+        margin-top: 5rem;
+        padding: 3rem;
+        background-color: var(--surface-color);
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-md);
+        text-align: center;
+    }
+    .article-footer h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    .related-card {
+        background: var(--surface-color);
+        border: 1px solid #E2E8F0;
+        border-radius: var(--border-radius-sm);
+        padding: 1rem;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    @media (max-width: 768px) {
+        .article-hero {
+            height: 300px;
+            border-radius: 0 0 30px 30px;
+        }
+        .article-title {
+            font-size: 2rem;
+        }
+        .article-content {
+            font-size: 1.1rem;
+        }
+        .article-footer {
+            padding: 2rem;
+        }
+    }
+</style>
+<body>
+    <%- include('partials/header', { activePage: 'guides' }) %>
+
+    <main>
+        <section class="article-hero">
+            <img src="<%= guide.image || '/img/hero-bg.jpg' %>" alt="<%= guide.title %>">
+            <h1 class="article-title"><%= guide.title %></h1>
+        </section>
+
+        <article class="article-container">
+            <div class="article-meta">
+                <span>Thema: <%= guide.topic %></span>
+                <span>Für: <%= guide.animalType === 'dog' ? 'Hunde' : (guide.animalType === 'cat' ? 'Katzen' : 'Alle Tiere') %></span>
+            </div>
+            
+            <div class="article-content">
+                <p><strong><%= guide.summary %></strong></p>
+                <p><%= guide.content %></p>
+                <p>Zusätzlich zu diesen Tipps empfehlen wir immer, auf die individuellen Bedürfnisse Ihres Tieres zu achten. Eine ausgewogene Ernährung ist der Schlüssel zu einem langen und glücklichen Leben. Bei NutriPfote unterstützen wir Sie mit Produkten, die auf höchstem wissenschaftlichem Niveau entwickelt wurden.</p>
+                <p>Sollten Sie weitere Fragen haben, steht Ihnen unser Team aus Experten jederzeit beratend zur Seite.</p>
+            </div>
+
+            <div class="article-footer">
+                <h3>Interesse an passenden Produkten?</h3>
+                <p>Entdecken Sie unsere Auswahl, die speziell auf die Bedürfnisse in diesem Ratgeber zugeschnitten ist.</p>
+                <% if (relatedProducts && relatedProducts.length > 0) { %>
+                    <div class="related-grid">
+                        <% relatedProducts.forEach(product => { %>
+                            <a class="related-card" href="/product/<%= product.id %>">
+                                <strong><%= product.name %></strong>
+                                <p>Ab €<%= Math.min(...product.variants.map(variant => variant.price)).toFixed(2) %></p>
+                            </a>
+                        <% }); %>
+                    </div>
+                <% } %>
+                <% if (guide.topic === 'Allergien' && alternativeProducts && alternativeProducts.length > 0) { %>
+                    <h3 style="margin-top: 2rem;">Alternative Produkte bei Allergien</h3>
+                    <p>Diese Produkte passen zu den genannten Tags: <%= (guide.allergyTags || []).join(', ') %>.</p>
+                    <div class="related-grid">
+                        <% alternativeProducts.forEach(product => { %>
+                            <a class="related-card" href="/product/<%= product.id %>">
+                                <strong><%= product.name %></strong>
+                                <p><%= product.allergyTags.join(', ') %></p>
+                            </a>
+                        <% }); %>
+                    </div>
+                <% } %>
+                <a href="/shop" class="btn-primary" style="margin-top: 1.5rem;">Zum Shop</a>
+            </div>
+        </article>
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/cart') %>
+
+    <!-- JS module -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<%- include('partials/head', { title: 'Startseite' }) %>
+<body>
+    <%- include('partials/header', { activePage: 'home' }) %>
+
+    <main>
+        <section class="hero has-bg" style="background-image: linear-gradient(rgba(26, 67, 49, 0.7), rgba(26, 67, 49, 0.7)), url('/img/hero-bg.jpg');">
+            <div class="container hero-content">
+                <h2>Nähren Sie Ihr Haustier mit dem Besten aus der Natur</h2>
+                <p>Entdecken Sie unsere Premium-Auswahl an biologischem, umweltfreundlichem Tierfutter, das auf die einzigartigen Bedürfnisse Ihres pelzigen Freundes zugeschnitten ist.</p>
+                <a href="/shop" class="btn-primary hero-btn">Shop erkunden</a>
+            </div>
+        </section>
+
+        <section class="features container py-5">
+            <div class="section-header">
+                <h3>Tierwelten</h3>
+                <p>Starten Sie direkt mit der passenden Auswahl fuer Ihr Tier.</p>
+            </div>
+            <div class="animal-worlds">
+                <a href="/shop?animal=dog" class="animal-world-card">
+                    <span>Hund</span>
+                    <small>Futter fuer sensible, aktive und erwachsene Hunde</small>
+                </a>
+                <a href="/shop?animal=cat" class="animal-world-card">
+                    <span>Katze</span>
+                    <small>Ausgewogene Produkte fuer Wohnungskatzen und Senioren</small>
+                </a>
+                <a href="/shop?animal=horse" class="animal-world-card">
+                    <span>Pferd</span>
+                    <small>Geplante Tierwelt mit leerem Shop-Hinweis</small>
+                </a>
+                <a href="/shop?animal=small" class="animal-world-card">
+                    <span>Kleintiere</span>
+                    <small>Geplante Tierwelt fuer kleine Tiere</small>
+                </a>
+            </div>
+        </section>
+
+        <section class="features container py-5">
+            <div class="section-header">
+                <h3>Warum NutriPfote?</h3>
+                <p>Nachhaltigkeit trifft auf Premium-Qualität</p>
+            </div>
+            <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="auth-card" style="margin: 0;">
+                    <h4>Beste Zutaten</h4>
+                    <p>Wir verwenden nur hochwertige, natürliche Rohstoffe.</p>
+                </div>
+                <div class="auth-card" style="margin: 0;">
+                    <h4>Nachhaltigkeit</h4>
+                    <p>Umweltfreundliche Verpackung und Produktion.</p>
+                </div>
+                <div class="auth-card" style="margin: 0;">
+                    <h4>Expertise</h4>
+                    <p>Von Tierernährungsexperten entwickelte Rezepturen.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="content-band">
+                <div>
+                    <h3>Futterwahl mit ruhiger Orientierung</h3>
+                    <p>NutriPfote verbindet einfache Produktdaten mit kurzen Ratgebertexten. Kundinnen und Kunden sollen nicht raten muessen, ob ein Produkt zu Alter, Aktivitaet, Allergien oder Gewichtsklasse passt. Deshalb sind Tierart, Lebensphase, Zweck, Verdaulichkeit und Lagerbestand direkt sichtbar.</p>
+                    <p>Das Projekt bleibt bewusst uebersichtlich: Produkte, Ratgeber, Bestellungen und Beratungsfragen liegen als JSON-Dateien im Projekt. So kann man im Kurs gut nachvollziehen, wie Daten durch Routes, Controller, Services und EJS-Seiten wandern.</p>
+                </div>
+                <div>
+                    <h3>Was Kundinnen und Kunden hier finden</h3>
+                    <ul class="friendly-list">
+                        <li>Produkte fuer Hunde, Katzen, Pferde und Kleintiere</li>
+                        <li>Filter nach Tierart, Lebensphase, Gewicht, Allergien und Zweck</li>
+                        <li>Ratgeber zu Allergien, Tierprofilen, Aktivitaet und Fuetterung</li>
+                        <li>Eine einfache Beratungsmöglichkeit fuer individuelle Fragen</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="section-header">
+                <h3>Beliebte Themen</h3>
+                <p>Direkte Einstiege in haeufige Fragen zur Tierernährung.</p>
+            </div>
+            <div class="topic-grid">
+                <a href="/guides" class="topic-card">
+                    <strong>Allergien verstehen</strong>
+                    <span>Wie man Zutatenlisten liest und sensible Tiere langsam umstellt.</span>
+                </a>
+                <a href="/guides" class="topic-card">
+                    <strong>Futtermenge einschaetzen</strong>
+                    <span>Portionen, Aktivitaet und Alltag ohne komplizierte Tabellen verbinden.</span>
+                </a>
+                <a href="/guides" class="topic-card">
+                    <strong>Tierprofile vergleichen</strong>
+                    <span>Junior, erwachsen, senior: verschiedene Lebensphasen brauchen andere Routinen.</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/cart') %>
+
+    <!-- JS module -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>
